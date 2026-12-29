@@ -1,0 +1,44 @@
+---
+// Decorative hill-country view: a train rolls onto a viaduct once, then stops.
+const arches = [0, 1, 2, 3, 4, 5].map((i) => {
+  const x = 431 + i * 100;
+  return `M${x} 540V405a39 39 0 0 1 78 0V540Z`;
+}).join('');
+const coaches = [0, 1, 2, 3];
+const rows = [0, 1, 2, 3, 4, 5, 6];
+---
+
+<svg class="scene" viewBox="0 0 1440 540" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <circle cx="1010" cy="150" r="62" fill="#f2b91d" />
+  <path fill="#a9cfd8" d="M0 300 150 205 300 262 470 140 640 250 800 170 960 262 1130 150 1290 240 1440 180V540H0Z" />
+  <path fill="#6fae9c" d="M0 330C130 250 250 262 380 300S640 350 760 290 1010 232 1140 280 1350 300 1440 252V540H0Z" />
+  <path fill="#3b8f6c" d="M0 338H440C500 338 520 470 620 540H820C920 470 940 338 1000 338H1440V540H0Z" />
+  <path fill="#e3d3b0" fill-rule="evenodd" d={`M420 338H1020V540H420Z${arches}`} />
+  <path fill="#c4b088" d="M420 338H1020V348H420Z" />
+  <path stroke="#14233f" stroke-width="4" d="M0 336H1440" />
+  <g class="train">
+    {coaches.map((i) => (
+      <g transform={`translate(${520 + i * 92} 0)`}>
+        <rect y="296" width="88" height="35" rx="5" fill="#1746a2" />
+        <path stroke="#f2b91d" stroke-width="4" d="M0 323H88" />
+        <path stroke="#fff" stroke-width="11" stroke-dasharray="12 6" d="M9 309H81" />
+        <path stroke="#14233f" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 12 0 38 0 12 0 99" d="M14 332H88" />
+      </g>
+    ))}
+    <path fill="#a93a52" d="M888 331V292H934C950 292 960 312 960 331Z" />
+    <path fill="#fff" d="M926 299H935C943 299 947 306 949 313H926Z" />
+    <path stroke="#f2b91d" stroke-width="4" d="M888 323H958" />
+    <path stroke="#14233f" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 14 0 24 0 99" d="M900 332H956" />
+  </g>
+  <path fill="#1d7a55" d="M0 420C180 350 330 400 470 452S760 520 900 478 1240 372 1440 402V540H0Z" />
+  <g fill="none" stroke="#155f42" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 15">
+    {rows.map((i) => <path d={`M-20 ${440 + i * 21}C180 ${372 + i * 21} 330 ${420 + i * 21} 470 ${472 + i * 21}S760 ${540 + i * 21} 900 ${498 + i * 21} 1240 ${392 + i * 21} 1460 ${422 + i * 21}`} />)}
+  </g>
+</svg>
+
+<style>
+  .scene { display: block; width: 100%; height: 100%; }
+  .train { animation: arrive 5s cubic-bezier(0.15, 0.6, 0.3, 1) both; }
+  @keyframes arrive { from { transform: translateX(-1000px); } }
+  @media (prefers-reduced-motion: reduce) { .train { animation: none; } }
+</style>

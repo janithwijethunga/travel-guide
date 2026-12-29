@@ -23,6 +23,13 @@ export const limits = {
 
 export const defaultTrip: Trip = { days: 10, people: 2, style: 'middle', transport: 'mixed', activities: 4 };
 
+/** One-tap starting points. */
+export const presets: { label: string; trip: Trip }[] = [
+  { label: 'Backpacker, 2 weeks', trip: { days: 14, people: 1, style: 'budget', transport: 'public', activities: 3 } },
+  { label: 'Couple, 10 days', trip: defaultTrip },
+  { label: 'Family of 4, 1 week', trip: { days: 7, people: 4, style: 'middle', transport: 'driver', activities: 3 } },
+];
+
 export const parts = ['stay', 'food', 'transport', 'activities'] as const;
 export type Part = (typeof parts)[number];
 
@@ -64,8 +71,9 @@ export function parseTrip(get: (key: string) => string | null): Trip {
   };
 }
 
-export const toQuery = (trip: Trip) =>
-  new URLSearchParams(Object.entries(trip).map(([k, v]) => [k, String(v)])).toString();
+/** Always in the same order, so two equal trips give the same text. */
+export const toQuery = ({ days, people, style, transport, activities }: Trip) =>
+  new URLSearchParams({ days: String(days), people: String(people), style, transport, activities: String(activities) }).toString();
 
 export const lkr = (n: number) => 'Rs ' + Math.round(n).toLocaleString('en-US');
 export const usd = (n: number, rate = defaultRates.lkrPerUsd) => '$' + Math.round(n / rate).toLocaleString('en-US');

@@ -13,6 +13,11 @@ const guides = defineCollection({
       lastChecked: z.coerce.date(),
       /** The direct answer, shown at the top of the guide. */
       answer: z.string(),
+      /** Optional route diagram, one entry for each part of the journey. */
+      route: z
+        .array(z.object({ from: z.string(), to: z.string(), by: z.enum(['train', 'bus', 'car', 'walk']) }))
+        .min(1)
+        .optional(),
       /** Set to true once you have checked every fact yourself. Until then search engines are asked to skip it. */
       verified: z.boolean().default(false),
       sources: z.array(z.object({ title: z.string(), url: z.url() })).min(1),

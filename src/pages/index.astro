@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import BudgetCalculator from '../components/BudgetCalculator.astro';
 import GuideList from '../components/GuideList.astro';
+import HillScene from '../components/HillScene.astro';
 import { allGuides } from '../lib/guides';
 import { rates } from '../data/rates';
 
@@ -9,17 +10,27 @@ const guides = (await allGuides()).slice(0, 6);
 ---
 
 <Base noindex={!rates.verified}>
-  <section class="bg-rail pb-28 pt-10 text-white sm:pt-16">
-    <div class="wrap">
-      <h1 class="max-w-3xl text-4xl sm:text-6xl">What will your Sri&nbsp;Lanka trip cost?</h1>
-      <p class="mt-4 max-w-[52ch] text-pretty text-xl">Change the days, the people and how you travel. The total updates as you go.</p>
+  <section class="relative isolate overflow-hidden bg-sky">
+    <div class="wrap pb-56 pt-10 sm:pb-72 sm:pt-16 lg:pb-80">
+      <h1 class="max-w-3xl text-[2.6rem] sm:text-7xl">Get around Sri&nbsp;Lanka like someone who lives here</h1>
+      <p class="mt-4 max-w-[46ch] text-pretty text-xl">Trains, buses, drivers and daily costs, explained step by step.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a class="button" href="#budget">Work out my budget</a>
+        <a class="button button-light" href="/guides/">Read the guides</a>
+      </div>
     </div>
+    <div class="absolute inset-x-0 bottom-0 -z-10 h-72 sm:h-96 lg:h-[28rem]"><HillScene /></div>
   </section>
-  <div class="wrap -mt-20"><BudgetCalculator /></div>
 
-  <section class="wrap mt-20">
-    <h2 class="mb-6 text-3xl sm:text-4xl">Getting from place to place</h2>
+  <section id="budget" class="wrap scroll-mt-6 pt-14 sm:pt-20">
+    <h2 class="text-3xl sm:text-5xl">What will your trip cost?</h2>
+    <p class="mb-8 mt-3">Pick a trip close to yours, then change anything you like.</p>
+    <BudgetCalculator />
+  </section>
+
+  <section class="wrap mt-20 sm:mt-28">
+    <h2 class="mb-8 text-3xl sm:text-5xl">Getting from place to place</h2>
     <GuideList guides={guides} />
-    <p class="mt-6"><a class="link" href="/guides/">See all guides</a></p>
+    {guides.length > 1 && <p class="mt-6"><a class="link" href="/guides/">See all guides</a></p>}
   </section>
 </Base>

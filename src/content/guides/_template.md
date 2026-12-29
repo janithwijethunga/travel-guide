@@ -5,6 +5,9 @@ region: Whole island
 published: 2026-12-29
 lastChecked: 2026-12-29
 answer: One or two sentences that answer the question directly.
+route:
+  - { from: A, to: B, by: car }
+  - { from: B, to: C, by: train }
 verified: false
 sources:
   - title: Official page you checked

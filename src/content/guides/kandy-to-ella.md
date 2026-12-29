@@ -5,6 +5,9 @@ region: Hill country
 published: 2026-12-29
 lastChecked: 2026-12-29
 answer: You can't take one train from Kandy to Ella at the moment. Travel by road from Kandy to Nanu Oya, then take the train from Nanu Oya to Ella.
+route:
+  - { from: Kandy, to: Nanu Oya, by: car }
+  - { from: Nanu Oya, to: Ella, by: train }
 verified: false
 sources:
   - title: Kandy to Ella Train, What Is Running Now (Ceylon Insider Travels, 16 December 2026)

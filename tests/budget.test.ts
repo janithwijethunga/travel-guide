@@ -43,6 +43,9 @@ describe('parseTrip', () => {
     const trip = { days: 7, people: 3, style: 'high', transport: 'driver', activities: 0 } as const;
     expect(from(toQuery(trip))).toEqual(trip);
   });
+  it('gives equal trips the same link', () => {
+    expect(toQuery(from(toQuery(defaultTrip)))).toBe(toQuery(defaultTrip));
+  });
   it('replaces bad values', () => {
     expect(from('days=999&people=-4&activities=abc&style=toString&transport=')).toEqual({
       ...defaultTrip, days: 60, people: 1,

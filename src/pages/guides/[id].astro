@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Journey from '../../components/Journey.astro';
 import Unverified from '../../components/Unverified.astro';
 import { allGuides } from '../../lib/guides';
 import { formatDate } from '../../lib/date';
@@ -11,7 +12,7 @@ export async function getStaticPaths() {
 }
 const { guide } = Astro.props;
 const { data } = guide;
-const { Content } = await render(guide);
+const { Content, headings } = await render(guide);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -34,7 +35,16 @@ const jsonLd = {
       {!data.verified && <Unverified>This guide is a draft. The writer has not finished checking it in person.</Unverified>}
       <p class="text-xl font-semibold leading-snug sm:text-2xl">{data.answer}</p>
     </div>
-    <div class="prose"><Content /></div>
+    {data.route && <div class="mt-10 max-w-3xl rounded-2xl bg-mist p-6 sm:p-10"><Journey route={data.route} /></div>}
+    <div class="mt-10 grid gap-x-16 lg:grid-cols-[minmax(0,68ch)_1fr]">
+      <nav class="rounded-2xl border-2 border-line p-5 text-base lg:sticky lg:top-6 lg:order-2 lg:mt-12 lg:self-start" aria-label="On this page">
+        <p class="font-bold">On this page</p>
+        <ul class="mt-1">
+          {headings.filter((h) => h.depth === 2).map((h) => <li><a class="block py-1.5 text-rail underline-offset-4 hover:underline" href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ul>
+      </nav>
+      <div class="prose"><Content /></div>
+    </div>
     <section class="prose mt-12 border-t-2 border-ink">
       <h2>Sources</h2>
       <ul>{data.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ul>

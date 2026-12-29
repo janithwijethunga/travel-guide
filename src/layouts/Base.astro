@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Icon from '../components/Icon.astro';
 import { site } from '../site.config';
 
 interface Props {
@@ -40,14 +41,14 @@ const nav = [
   <body class="flex min-h-dvh flex-col">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-white focus:p-3">Skip to content</a>
     <header class="bg-rail text-white">
-      <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-4">
-        <a href="/" class="text-xl font-extrabold tracking-tight">{site.name}</a>
+      <div class="wrap flex flex-wrap items-center justify-between gap-x-8 py-3">
+        <a href="/" class="flex items-center gap-2.5 text-xl font-extrabold tracking-tight"><Icon name="train" class="size-7 text-food" />{site.name}</a>
         <nav aria-label="Main" class="-mx-2 flex text-base font-semibold">
           {nav.map(([href, label]) => (
             <a
               href={href}
               aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}
-              class="px-2 py-2 decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline aria-[current=page]:decoration-food"
+              class="px-2 py-2.5 decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline aria-[current=page]:decoration-food"
             >{label}</a>
           ))}
         </nav>

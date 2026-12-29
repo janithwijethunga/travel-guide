@@ -9,6 +9,7 @@
   --color-rail: #1746a2;
   --color-mist: #e8eff8;
   --color-line: #b9c8de;
+  --color-sky: #d3ebf5;
   --color-stay: #1746a2;
   --color-food: #f2b91d;
   --color-transport: #1d7a55;
@@ -28,6 +29,8 @@
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .button { @apply inline-flex min-h-12 items-center rounded-lg border-2 border-ink bg-rail px-5 py-2 text-lg font-bold text-white hover:bg-ink; }
+  .button-light { @apply bg-white text-ink hover:bg-mist; }
   .link { @apply font-semibold text-rail underline decoration-line decoration-2 underline-offset-4 hover:decoration-rail; }
 
   .prose { @apply max-w-[68ch]; }
