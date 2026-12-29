@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/overpass';
+
+/* Colours come from Sri Lanka's blue trains and painted station boards. */
+@theme {
+  --font-sans: 'Overpass Variable', system-ui, sans-serif;
+  --color-ink: #14233f;
+  --color-soft: #4b5b78;
+  --color-rail: #1746a2;
+  --color-mist: #e8eff8;
+  --color-line: #b9c8de;
+  --color-stay: #1746a2;
+  --color-food: #f2b91d;
+  --color-transport: #1d7a55;
+  --color-activities: #a93a52;
+}
+
+@layer base {
+  html { @apply scroll-smooth; }
+  body { @apply bg-white font-sans text-lg leading-relaxed text-ink antialiased; }
+  h1, h2, h3 { @apply font-extrabold leading-tight tracking-tight text-balance; }
+  :focus-visible { outline: 3px solid var(--color-food); outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-ink); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { transition: none !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .link { @apply font-semibold text-rail underline decoration-line decoration-2 underline-offset-4 hover:decoration-rail; }
+
+  .prose { @apply max-w-[68ch]; }
+  .prose > * + * { @apply mt-5; }
+  .prose h2 { @apply mt-12 text-2xl sm:text-3xl; }
+  .prose h3 { @apply mt-8 text-xl; }
+  .prose a { @apply font-semibold text-rail underline decoration-line decoration-2 underline-offset-4 hover:decoration-rail; }
+  .prose ul { @apply list-disc pl-6; }
+  .prose ol { @apply list-decimal pl-6; }
+  .prose li + li { @apply mt-2; }
+  .prose table { @apply block w-full overflow-x-auto text-base; }
+  .prose th { @apply border-b-2 border-ink py-2 pr-6 text-left font-bold; }
+  .prose td { @apply border-b border-line py-2 pr-6 align-top; }
+}

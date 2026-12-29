@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+// Update this page BEFORE you add analytics, ads, affiliate links or an email form.
+---
+
+<Base title="Privacy" description={`What ${site.name} does and does not collect about its visitors.`}>
+  <div class="wrap pt-10 sm:pt-14">
+    <h1 class="text-4xl sm:text-5xl">Privacy</h1>
+    <div class="prose mt-8">
+      <p>This site has no accounts, ads or analytics, and it sets no cookies.</p>
+      <p>The budget calculator runs in your browser. If you copy a budget link, the link contains the choices you made, such as the number of days.</p>
+      <p>Our hosting company, Cloudflare, handles technical data such as IP addresses to deliver and protect the site.</p>
+      <p>Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </div>
+</Base>

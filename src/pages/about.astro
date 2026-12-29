@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+---
+
+<Base title="About" description={`Who writes ${site.name}, and how the prices, timetables and routes are checked.`}>
+  <div class="wrap pt-10 sm:pt-14">
+    <h1 class="text-4xl sm:text-5xl">About this site</h1>
+    <div class="prose mt-8">
+      <p>I'm {site.author}. I live in Sri Lanka and build software.</p>
+      <p><strong>Replace this paragraph:</strong> say which town you live in, which routes you travel often, and why you started the site. Add a photo of yourself.</p>
+      <h2>How pages are checked</h2>
+      <p>Each guide lists its sources and the date I last checked it. Guides I have not finished checking are marked as drafts.</p>
+      <p>If something is wrong, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </div>
+</Base>

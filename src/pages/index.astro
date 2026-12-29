@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import BudgetCalculator from '../components/BudgetCalculator.astro';
+import GuideList from '../components/GuideList.astro';
+import { allGuides } from '../lib/guides';
+import { rates } from '../data/rates';
+
+const guides = (await allGuides()).slice(0, 6);
+---
+
+<Base noindex={!rates.verified}>
+  <section class="bg-rail pb-28 pt-10 text-white sm:pt-16">
+    <div class="wrap">
+      <h1 class="max-w-3xl text-4xl sm:text-6xl">What will your Sri&nbsp;Lanka trip cost?</h1>
+      <p class="mt-4 max-w-[52ch] text-pretty text-xl">Change the days, the people and how you travel. The total updates as you go.</p>
+    </div>
+  </section>
+  <div class="wrap -mt-20"><BudgetCalculator /></div>
+
+  <section class="wrap mt-20">
+    <h2 class="mb-6 text-3xl sm:text-4xl">Getting from place to place</h2>
+    <GuideList guides={guides} />
+    <p class="mt-6"><a class="link" href="/guides/">See all guides</a></p>
+  </section>
+</Base>

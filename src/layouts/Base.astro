@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import { site } from '../site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+const { title, description = site.description, noindex = false, jsonLd } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.name;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const nav = [
+  ['/guides/', 'Guides'],
+  ['/trip-budget/', 'Trip budget'],
+  ['/about/', 'About'],
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1746a2" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={jsonLd ? 'article' : 'website'} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-white focus:p-3">Skip to content</a>
+    <header class="bg-rail text-white">
+      <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-4">
+        <a href="/" class="text-xl font-extrabold tracking-tight">{site.name}</a>
+        <nav aria-label="Main" class="-mx-2 flex text-base font-semibold">
+          {nav.map(([href, label]) => (
+            <a
+              href={href}
+              aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}
+              class="px-2 py-2 decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline aria-[current=page]:decoration-food"
+            >{label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="grow"><slot /></main>
+    <footer class="mt-20 bg-ink text-white">
+      <div class="wrap flex flex-wrap justify-between gap-6 py-10 text-base">
+        <p class="max-w-md">Written in Sri Lanka by {site.author}. This is an independent site, not a government or railway website.</p>
+        <p class="flex gap-6">
+          <a class="underline underline-offset-4" href="/privacy/">Privacy</a>
+          <a class="underline underline-offset-4" href={`mailto:${site.email}`}>Email</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

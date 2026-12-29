@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import GuideList from '../../components/GuideList.astro';
+import { allGuides } from '../../lib/guides';
+const guides = await allGuides();
+---
+
+<Base
+  title="Sri Lanka transport guides"
+  description="Step-by-step guides to getting around Sri Lanka by train, bus and car, each with the date it was last checked."
+  noindex={!guides.some((g) => g.data.verified)}
+>
+  <div class="wrap pt-10 sm:pt-14">
+    <h1 class="mb-8 text-4xl sm:text-5xl">Transport guides</h1>
+    <GuideList guides={guides} />
+  </div>
+</Base>

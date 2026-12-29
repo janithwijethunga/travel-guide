@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import BudgetCalculator from '../components/BudgetCalculator.astro';
+import { rates } from '../data/rates';
+import { lkr } from '../lib/budget';
+const styles = Object.values(rates.styles);
+---
+
+<Base
+  title="Sri Lanka trip budget calculator"
+  description="Work out the cost of a Sri Lanka trip in dollars and rupees, by days, group size, travel style and transport."
+  noindex={!rates.verified}
+>
+  <div class="wrap pt-10 sm:pt-14">
+    <h1 class="mb-8 text-4xl sm:text-5xl">Sri Lanka trip budget calculator</h1>
+    <BudgetCalculator />
+    <div class="prose mt-16">
+      <h2>How the total is worked out</h2>
+      <p>These are the prices behind the calculator. We use a rate of {rates.lkrPerUsd} rupees to one US dollar.</p>
+      <table>
+        <thead><tr><th scope="col">Price</th>{styles.map((s) => <th scope="col">{s.label}</th>)}</tr></thead>
+        <tbody>
+          <tr><td>Room, per night</td>{styles.map((s) => <td>{lkr(s.room)}</td>)}</tr>
+          <tr><td>Food, per person per day</td>{styles.map((s) => <td>{lkr(s.food)}</td>)}</tr>
+          <tr><td>Trains and buses, per person per day</td>{styles.map((s) => <td>{lkr(s.publicTransport)}</td>)}</tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>A car with a driver is {lkr(rates.driverPerDay)} a day, with up to {rates.peoplePerCar} people in each car.</li>
+        <li>Each paid activity is {lkr(rates.activity)} per person.</li>
+        <li>We count {rates.peoplePerRoom} people to a room, and one night fewer than the number of days.</li>
+        <li>"Half and half" means a driver for half the days, rounded up, and trains or buses for the rest.</li>
+      </ul>
+      <h2>What is not included</h2>
+      <p>Flights, visas, travel insurance, shopping and tips.</p>
+    </div>
+  </div>
+</Base>
